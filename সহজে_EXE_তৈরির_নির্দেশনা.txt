@@ -1,0 +1,39 @@
+# একবারের সেটআপ — এরপর শুধু EXE-তে ডাবল ক্লিক
+
+আপনার কম্পিউটারে Python ইনস্টল করার দরকার নেই। এই প্যাকেজটি GitHub-এর Windows কম্পিউটারে EXE বানাবে।
+
+## ধাপ ১: GitHub-এ একটি ফ্রি অ্যাকাউন্ট
+https://github.com এ গিয়ে Sign up করুন বা Sign in করুন।
+
+## ধাপ ২: নতুন Repository বানান
+1. `https://github.com/new` খুলুন।
+2. Repository name দিন: `AIHT-Video-Speed-Part-Maker`
+3. Public নির্বাচন করুন (সহজে Actions চালানোর জন্য)।
+4. **Create repository** চাপুন।
+
+## ধাপ ৩: ZIP-এর ফাইল আপলোড
+1. এই ZIP Extract করুন।
+2. Repository পেজে **Add file → Upload files** চাপুন।
+3. Extract করা ফোল্ডারের ভেতরের সব ফাইল ও `.github` ফোল্ডার একসঙ্গে টেনে Upload করুন।
+   - `.github` hidden থাকতে পারে। Windows File Explorer → View → Show → Hidden items চালু করুন।
+4. নিচে **Commit changes** চাপুন।
+
+## ধাপ ৪: EXE তৈরি
+1. Repository-তে **Actions** ট্যাব খুলুন।
+2. বাম পাশে **Build AIHT Windows EXE** নির্বাচন করুন।
+3. **Run workflow** চাপুন, আবার সবুজ **Run workflow** চাপুন।
+4. Build শেষ হলে workflow run খুলুন।
+5. নিচে **Artifacts** থেকে `AIHT-Video-Speed-Part-Maker-Windows` ZIP Download করুন।
+
+## ধাপ ৫: ব্যবহার
+1. Download করা ZIP Extract করুন।
+2. `AIHT Video Speed & Part Maker.exe`-তে ডাবল ক্লিক করুন।
+3. পাশেই Input, Output, Temp — এই তিনটি ফোল্ডার থাকবে।
+4. ভিডিও Input-এ রাখুন, সফটওয়্যারে Start Processing চাপুন।
+5. ফলাফল Output-এ পাবেন।
+
+## গুরুত্বপূর্ণ
+- এটি একটি প্রথম সংস্করণ; প্রথমে ১–২টি কপি ভিডিও দিয়ে পরীক্ষা করুন।
+- Windows SmartScreen সতর্কতা দেখাতে পারে, কারণ EXE-টি ব্যক্তিগতভাবে তৈরি এবং digitally signed নয়।
+- ১০০+ ভিডিও একসঙ্গে তালিকাভুক্ত করে ধারাবাহিকভাবে প্রসেস করতে পারে; একসঙ্গে parallel render করে না।
+- কম্পিউটারের স্টোরেজে যথেষ্ট খালি জায়গা রাখুন।
