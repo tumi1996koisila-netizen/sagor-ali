@@ -1,12 +1,13 @@
 
-name: Build AIHT Windows EXE
+name: Build Sagor Ali EXE
 
-on:
-  workflow_dispatch:
+"on":
+  workflow_dispatch: {}
 
 jobs:
   build:
     runs-on: windows-latest
+
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -22,27 +23,36 @@ jobs:
           $url = "https://github.com/BtbN/FFmpeg-Builds/releases/latest/download/ffmpeg-master-latest-win64-gpl.zip"
           Invoke-WebRequest $url -OutFile ffmpeg.zip
           Expand-Archive ffmpeg.zip -DestinationPath ffmpeg_pkg
+
           $ffmpeg = Get-ChildItem ffmpeg_pkg -Recurse -Filter ffmpeg.exe | Select-Object -First 1
           $ffprobe = Get-ChildItem ffmpeg_pkg -Recurse -Filter ffprobe.exe | Select-Object -First 1
+
+          if (-not $ffmpeg -or -not $ffprobe) {
+            throw "FFmpeg or FFprobe not found"
+          }
+
           Copy-Item $ffmpeg.FullName .\ffmpeg.exe
           Copy-Item $ffprobe.FullName .\ffprobe.exe
 
       - name: Install requirements
         run: |
-          pip install -r requirements.txt pyinstaller
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pyinstaller
 
-      - name: Build EXE
+      - name: Build Sagor Ali EXE
         run: |
-          pyinstaller --noconfirm --clean --windowed --name "AIHT Video Speed & Part Maker" --add-binary "ffmpeg.exe;." --add-binary "ffprobe.exe;." main.py
+          pyinstaller --noconfirm --clean --windowed --name "Sagor Ali" --add-binary "ffmpeg.exe;." --add-binary "ffprobe.exe;." main.py
 
       - name: Create folders
         shell: pwsh
         run: |
-          $app = "dist\AIHT Video Speed & Part Maker"
+          $app = "dist\Sagor Ali"
           New-Item -ItemType Directory -Force -Path "$app\Input", "$app\Output", "$app\Temp"
 
-      - name: Upload EXE
+      - name: Upload Windows EXE
         uses: actions/upload-artifact@v4
         with:
-          name: AIHT-Video-Speed-Part-Maker-Windows
-          path: dist/AIHT Video Speed & Part Maker/
+          name: Sagor-Ali-Windows
+          path: dist/Sagor Ali/
+          if-no-files-found: error
