@@ -46,4 +46,3 @@ jobs:
         with:
           name: AIHT-Video-Speed-Part-Maker-Windows
           path: dist/AIHT Video Speed & Part Maker/
-
