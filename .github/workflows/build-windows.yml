@@ -1,1 +1,49 @@
 
+name: Build AIHT Windows EXE
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download FFmpeg
+        shell: pwsh
+        run: |
+          $url = "https://github.com/BtbN/FFmpeg-Builds/releases/latest/download/ffmpeg-master-latest-win64-gpl.zip"
+          Invoke-WebRequest $url -OutFile ffmpeg.zip
+          Expand-Archive ffmpeg.zip -DestinationPath ffmpeg_pkg
+          $ffmpeg = Get-ChildItem ffmpeg_pkg -Recurse -Filter ffmpeg.exe | Select-Object -First 1
+          $ffprobe = Get-ChildItem ffmpeg_pkg -Recurse -Filter ffprobe.exe | Select-Object -First 1
+          Copy-Item $ffmpeg.FullName .\ffmpeg.exe
+          Copy-Item $ffprobe.FullName .\ffprobe.exe
+
+      - name: Install requirements
+        run: |
+          pip install -r requirements.txt pyinstaller
+
+      - name: Build EXE
+        run: |
+          pyinstaller --noconfirm --clean --windowed --name "AIHT Video Speed & Part Maker" --add-binary "ffmpeg.exe;." --add-binary "ffprobe.exe;." main.py
+
+      - name: Create folders
+        shell: pwsh
+        run: |
+          $app = "dist\AIHT Video Speed & Part Maker"
+          New-Item -ItemType Directory -Force -Path "$app\Input", "$app\Output", "$app\Temp"
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: AIHT-Video-Speed-Part-Maker-Windows
+          path: dist/AIHT Video Speed & Part Maker/
+
